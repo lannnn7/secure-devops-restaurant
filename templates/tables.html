@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><title>Free Tables</title></head>
+<body>
+  <h1>Free Tables</h1>
+  <form action="/tables">
+    <input type="date" name="date" value="{{ day }}">
+    <select name="time">
+      {% for t in times %}
+        <option {% if t == time %}selected{% endif %}>{{ t }}</option>
+      {% endfor %}
+    </select>
+    <button>Show free tables</button>
+  </form>
+  <h2>{{ day }} at {{ time }}</h2>
+  {% for t in free %}
+    <form method="POST" action="/book">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="table_id" value="{{ t.id }}">
+      <input type="hidden" name="date" value="{{ day }}">
+      <input type="hidden" name="time" value="{{ time }}">
+      Table {{ t.id }} ({{ t.seats }} seats) <button>Book</button>
+    </form>
+  {% else %}
+    <p>No free tables.</p>
+  {% endfor %}
+  <a href="/">Return Home</a>
+</body>
+</html>

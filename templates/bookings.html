@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>My Bookings</title></head>
+<body>
+  <h1>My Bookings</h1>
+  {% for b in rows %}
+    <form method="POST" action="/cancel">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="booking_id" value="{{ b.id }}">
+      Booking {{ b.id }}: table {{ b.table_id }}, {{ b.date }} at {{ b.time }}
+      <button>Cancel</button>
+    </form>
+  {% else %}
+    <p>No bookings.</p>
+  {% endfor %}
+  <a href="/">Return Home</a>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><title>Manager</title></head>
+<body>
+  <h1>Manager Page</h1>
+  <h2>Tables</h2>
+  {% for t in tables %}
+    <form method="POST" action="/manager/remove">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="table_id" value="{{ t.id }}">
+      Table {{ t.id }} ({{ t.seats }} seats) <button>Remove</button>
+    </form>
+  {% endfor %}
+  <form method="POST" action="/manager/add">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input name="seats" placeholder="Seats">
+    <button>Add table</button>
+  </form>
+  <h2>All Bookings</h2>
+  {% for b in bookings %}
+    <form method="POST" action="/cancel">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="booking_id" value="{{ b.id }}">
+      Booking {{ b.id }}: {{ b.username }} ({{ b.phone }}), table {{ b.table_id }}, {{ b.date }} at {{ b.time }}
+      <button>Cancel</button>
+    </form>
+  {% endfor %}
+  <a href="/">Return Home</a>
+</body>
+</html>

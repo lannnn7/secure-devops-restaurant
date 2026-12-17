@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Restaurant</title></head>
+<body>
+  <h1>Restaurant Table Booking</h1>
+  {% if session.user %}
+    <p>Hello {{ session.user }}</p>
+    <p><a href="/tables">Book a table</a></p>
+    <p><a href="/bookings">My bookings</a></p>
+    {% if session.role == "manager" %}
+      <p><a href="/manager">Manager page</a></p>
+    {% endif %}
+    <form method="POST" action="/logout">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button>Log out</button>
+    </form>
+  {% else %}
+    <p><a href="/login">Log in</a></p>
+    <p><a href="/register">Register</a></p>
+  {% endif %}
+</body>
+</html>
