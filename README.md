@@ -51,3 +51,4 @@ The three switches are near the top of `app.py`. Change one to `False`, save, re
 | Rate limiting on login | RATE_LIMIT_ON | In a second terminal run `python attacks/guess_password.py` |
 
 Use 127.0.0.1 in the address bar, not localhost. The browser treats them as two different sites.
+"Contributor: Rewar" 
