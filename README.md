@@ -38,7 +38,7 @@ On macOS or Linux, use `source venv/bin/activate` in step 2.
 
     pytest -q
 
-You should see 18 passed. The tests use their own file, test.db.
+You should see 19 passed. The tests use their own file, test.db.
 
 ## Show each attack with the defence off and on
 
@@ -51,4 +51,16 @@ The three switches are near the top of `app.py`. Change one to `False`, save, re
 | Rate limiting on login | RATE_LIMIT_ON | In a second terminal run `python attacks/guess_password.py` |
 
 Use 127.0.0.1 in the address bar, not localhost. The browser treats them as two different sites.
-"Contributor: Rewar" 
+Contributor: Lana Ahmad Abdulla and Rewar Mohammed HamaKareem
+
+## Run with Docker
+
+    docker build -t myapp:v1 .
+    docker run --rm -p 5000:5000 --env-file .env myapp:v1
+
+## Run with Kubernetes
+
+    kubectl create secret generic myapp-secrets --from-env-file=.env
+    kubectl apply -f deployment.yaml
+    kubectl apply -f service.yaml
+    kubectl port-forward service/myapp 5000:5000
