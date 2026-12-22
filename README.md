@@ -38,7 +38,7 @@ On macOS or Linux, use `source venv/bin/activate` in step 2.
 
     pytest -q
 
-You should see 18 passed. The tests use their own file, test.db.
+You should see 19 passed. The tests use their own file, test.db.
 
 ## Show each attack with the defence off and on
 
