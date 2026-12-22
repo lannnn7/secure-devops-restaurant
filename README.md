@@ -57,3 +57,10 @@ Contributor: Lana Ahmad Abdulla and Rewar Mohammed HamaKareem
 
     docker build -t myapp:v1 .
     docker run --rm -p 5000:5000 --env-file .env myapp:v1
+
+## Run with Kubernetes
+
+    kubectl create secret generic myapp-secrets --from-env-file=.env
+    kubectl apply -f deployment.yaml
+    kubectl apply -f service.yaml
+    kubectl port-forward service/myapp 5000:5000
