@@ -52,3 +52,8 @@ The three switches are near the top of `app.py`. Change one to `False`, save, re
 
 Use 127.0.0.1 in the address bar, not localhost. The browser treats them as two different sites.
 Contributor: Lana Ahmad Abdulla and Rewar Mohammed HamaKareem
+
+## Run with Docker
+
+    docker build -t myapp:v1 .
+    docker run --rm -p 5000:5000 --env-file .env myapp:v1
